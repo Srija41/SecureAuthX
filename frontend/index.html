@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTrade | Task Master</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Auth View -->
+        <div id="auth-view" class="view">
+            <div class="auth-card glass">
+                <div class="auth-header">
+                    <h1 id="auth-title">Welcome Back</h1>
+                    <p id="auth-subtitle">Elevate your productivity today</p>
+                </div>
+                <form id="auth-form">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="name@company.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <div id="auth-error" class="error-msg"></div>
+                    <button type="submit" id="auth-btn" class="primary-btn">
+                        <span>Login</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+                <p class="auth-footer">
+                    <span id="footer-text">Don't have an account?</span>
+                    <a href="#" id="toggle-auth">Create one</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view hidden">
+            <header class="main-header glass">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon"><i data-lucide="zap"></i></div>
+                        <span>PrimeTrade</span>
+                    </div>
+                    <div class="user-menu">
+                        <span id="user-email">user@example.com</span>
+                        <span id="user-role" class="badge">USER</span>
+                        <button id="logout-btn" class="icon-btn"><i data-lucide="log-out"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <div class="content-header">
+                    <div>
+                        <h2>Tasks Registry</h2>
+                        <p>Manage and track your operational objectives</p>
+                    </div>
+                    <button id="show-add-btn" class="primary-btn">
+                        <i data-lucide="plus"></i>
+                        <span>New Task</span>
+                    </button>
+                </div>
+
+                <!-- Add Task Modal -->
+                <div id="task-modal" class="modal hidden">
+                    <div class="modal-content glass">
+                        <h3>Create New Task</h3>
+                        <form id="task-form">
+                            <div class="input-group">
+                                <label>Title</label>
+                                <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Description</label>
+                                <textarea id="task-desc" placeholder="Details about this task..."></textarea>
+                            </div>
+                            <div class="modal-actions">
+                                <button type="button" id="close-modal" class="secondary-btn">Cancel</button>
+                                <button type="submit" class="primary-btn">Create Task</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="tasks-grid" class="tasks-list">
+                    <!-- Tasks will be injected here -->
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Syncing with server...</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "primetrade-assignment",
+  "version": "1.0.0",
+  "description": "Scalable REST API with Premium UI",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "start:backend": "cd backend && npm start",
+    "open:frontend": "start frontend/index.html"
+  }
+}
